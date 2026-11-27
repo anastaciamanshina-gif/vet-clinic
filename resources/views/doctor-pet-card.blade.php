@@ -15,6 +15,7 @@
             <div class="alert-success">{{ session('success') }}</div>
         @endif
 
+        <!-- Используем твой класс pet-info -->
         <div class="pet-info">
             <p><strong>Вид:</strong> {{ $pet->species }}</p>
             <p><strong>Порода:</strong> {{ $pet->breed }}</p>
@@ -22,7 +23,7 @@
             <p><strong>Владелец:</strong> {{ $pet->user->fio }}</p>
         </div>
 
-
+        <!-- Используем твой класс form-container -->
         <div class="form-container">
             <form action="{{ url('/doctor/pets/'.$pet->id.'/card') }}" method="POST">
                 @csrf

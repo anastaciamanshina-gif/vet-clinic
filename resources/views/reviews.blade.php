@@ -12,29 +12,51 @@
         <h1>Отзывы наших клиентов</h1>
 
         @forelse ($reviews as $review)
-            <div class="card">
-                <p><strong>Клиент:</strong> {{ $review->user->fio }}</p>
-                <p><strong>Питомец:</strong> {{ $review->pet->name }} ({{ $review->pet->species }})</p>
-                <p><strong>Врач:</strong> {{ $review->doctor->fio }}</p>
-                <p><strong>Услуга:</strong> {{ $review->service->name }}</p>
-                
-                <!-- ВЫВОД ЗВЁЗД -->
-                <p><strong>Оценка:</strong> 
-                    @for ($i = 1; $i <= 5; $i++)
-                        @if ($i <= $review->rating)
-                            <span style="color: gold;">★</span>
-                        @else
-                            <span style="color: #ccc;">★</span>
-                        @endif
-                    @endfor
-                    ({{ $review->rating }}/5)
-                </p>
+            <div class="card review-card">
+                <!-- Аватарка клиента -->
+                <div class="review-avatar">
+                    @if($review->user->avatar && file_exists(public_path($review->user->avatar)))
+                        <img src="{{ asset($review->user->avatar) }}" alt="Аватар">
+                    @else
+                        <div class="avatar-placeholder-text">
+                            {{ mb_substr($review->user->fio, 0, 1) }}
+                        </div>
+                    @endif
+                </div>
 
-                <p><strong>Отзыв:</strong> {{ $review->review }}</p>
-                <p style="color: #6c757d; font-size: 14px;">Оставлен: {{ $review->updated_at->format('d.m.Y') }}</p>
+                <!-- Контент отзыва -->
+                <div class="review-content">
+                    <div class="review-header">
+                        <span class="review-author">{{ $review->user->fio }}</span>
+                        <span class="review-date">{{ $review->updated_at->format('d.m.Y') }}</span>
+                    </div>
+                    
+                    <div class="review-pet-info">
+                        Питомец: <strong>{{ $review->pet->name }}</strong> ({{ $review->pet->species }})
+                    </div>
+
+                    <!-- Звёзды -->
+                    <div class="review-rating">
+                        @for ($i = 1; $i <= 5; $i++)
+                            @if ($i <= $review->rating)
+                                <span class="star filled">★</span>
+                            @else
+                                <span class="star">★</span>
+                            @endif
+                        @endfor
+                        <span class="rating-number">({{ $review->rating }}/5)</span>
+                    </div>
+
+                    <p class="review-text">{{ $review->review }}</p>
+
+                    <div class="review-footer">
+                        <span><strong>Врач:</strong> {{ $review->doctor->fio }}</span>
+                        <span><strong>Услуга:</strong> {{ $review->service->name }}</span>
+                    </div>
+                </div>
             </div>
         @empty
-            <p>Пока нет отзывов. Станьте первым!</p>
+            <p style="text-align: center; color: #666;">Пока нет отзывов. Станьте первым!</p>
         @endforelse
     </div>
 </body>

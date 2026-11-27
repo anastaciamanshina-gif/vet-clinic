@@ -35,18 +35,23 @@
                 <a href="{{ url('/pets/create') }}" class="link-small">+ Добавить питомца</a>
 
                 <label>Врач:</label>
-                <select name="doctor_id" required>
+                <select name="doctor_id" id="doctor-select" required>
                     <option value="">Выберите врача</option>
                     @foreach ($doctors as $doctor)
-                        <option value="{{ $doctor->id }}">{{ $doctor->fio }} ({{ $doctor->specialization }})</option>
+                        <!-- Мы сохраняем ID услуг врача в атрибут data-services -->
+                        <option value="{{ $doctor->id }}" data-services="{{ $doctor->services->pluck('id')->implode(',') }}">
+                            {{ $doctor->fio }} ({{ $doctor->specialization }})
+                        </option>
                     @endforeach
                 </select>
 
-                <label>Услуга:</label>
-                <select name="service_id" required>
+                 <label>Услуга:</label>
+                <select name="service_id" id="service-select" required>
                     <option value="">Выберите услугу</option>
                     @foreach ($services as $service)
-                        <option value="{{ $service->id }}">{{ $service->name }} — {{ $service->price }} руб.</option>
+                        <option value="{{ $service->id }}" data-service-id="{{ $service->id }}">
+                            {{ $service->name }} — {{ $service->price }} руб.
+                        </option>
                     @endforeach
                 </select>
 
@@ -64,5 +69,32 @@
             <a href="{{ url('/appointments') }}" class="btn-link">Вернуться в личный кабинет</a>
         </div>
     </div>
+
+        <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const doctorSelect = document.getElementById('doctor-select');
+            const serviceSelect = document.getElementById('service-select');
+            const allServices = Array.from(serviceSelect.options).filter(opt => opt.value !== "");
+
+            doctorSelect.addEventListener('change', function() {
+                const selectedOption = doctorSelect.options[doctorSelect.selectedIndex];
+                const servicesString = selectedOption.getAttribute('data-services');
+                
+                serviceSelect.innerHTML = '<option value="">Выберите услугу</option>';
+
+                if (servicesString) {
+                    const allowedIds = servicesString.split(',');
+                    
+                    allServices.forEach(option => {
+                        if (allowedIds.includes(option.value)) {
+                            serviceSelect.appendChild(option);
+                        }
+                    });
+                } else {
+                    allServices.forEach(option => serviceSelect.appendChild(option));
+                }
+            });
+        });
+    </script>
 </body>
 </html>

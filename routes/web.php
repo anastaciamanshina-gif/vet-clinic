@@ -69,4 +69,14 @@ Route::middleware('auth')->group(function () {
 Route::middleware('admin')->group(function () {
     Route::get('/admin/appointments', [AdminController::class, 'index']);
     Route::patch('/admin/appointments/{id}/status', [AdminController::class, 'updateStatus']);
+
+    // Управление услугами
+    Route::post('/admin/services', [AdminController::class, 'storeService']);
+    Route::patch('/admin/services/{id}', [AdminController::class, 'updateService']);
+    Route::delete('/admin/services/{id}', [AdminController::class, 'destroyService']);
+
+    // Управление врачами
+    Route::post('/admin/doctors', [AdminController::class, 'storeDoctor']);
+    Route::patch('/admin/doctors/{id}', [AdminController::class, 'updateDoctor']);
+    Route::delete('/admin/doctors/{id}', [AdminController::class, 'destroyDoctor']);
 });

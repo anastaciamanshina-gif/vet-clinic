@@ -3,7 +3,7 @@
         <a href="{{ url('/') }}">Ветклиника</a>
     </div>
     <nav>
-        <a href="{{ url('/prices') }}">Прайс-лист</a>
+        <a href="{{ url('/prices') }}">О нас</a>
         <a href="{{ url('/reviews') }}">Отзывы</a>
         @if(Auth::check())
             <a href="{{ url('/appointments') }}">Личный кабинет</a>

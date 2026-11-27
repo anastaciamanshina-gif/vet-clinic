@@ -10,7 +10,16 @@
 
     <div class="container">
         <h1>Мое расписание</h1>
-        <p class="doctor-greeting">Добро пожаловать, <strong>{{ Auth::user()->fio }}</strong>!</p>
+
+        <!-- АВАТАР ВРАЧА (как у владельца) -->
+        <div class="profile-header">
+    @if(Auth::user()->avatar && file_exists(public_path(Auth::user()->avatar)))
+        <img src="{{ asset(Auth::user()->avatar) }}" class="avatar-round" alt="Аватар">
+    @else
+        <div class="avatar-round avatar-placeholder">👨‍⚕️</div>
+    @endif
+    <p class="doctor-greeting">Добро пожаловать, <strong>{{ Auth::user()->fio }}</strong>!</p>
+</div>
 
         <div class="logout-wrapper">
             <form action="{{ url('/logout') }}" method="POST">
@@ -45,12 +54,16 @@
                         <td>{{ $app->date }}</td>
                         <td>{{ $app->time }}</td>
                         <td>
-                            {{ $app->pet->name }} 
+                            {{ $app->pet->name }}
                             <a href="{{ url('/doctor/pets/'.$app->pet->id.'/card') }}" class="link-small">(Карточка)</a>
                         </td>
                         <td>{{ $app->user->fio }}</td>
                         <td>{{ $app->service->name }}</td>
-                        <td>{{ $app->status }}</td>
+                        <td>
+    <span class="status-badge status-{{ mb_strtolower($app->status) }}">
+        {{ $app->status }}
+    </span>
+</td>
                         <td>
                             <form action="{{ url('/doctor/appointments/'.$app->id.'/status') }}" method="POST" class="status-form">
                                 @csrf

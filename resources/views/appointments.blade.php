@@ -27,52 +27,59 @@
         <h2>Ваши записи</h2>
         
         @forelse ($appointments as $app)
-            <div class="card">
-                <p><strong>Дата:</strong> {{ $app->date }} в {{ $app->time }}</p>
-                <p><strong>Врач:</strong> {{ $app->doctor->fio }}</p>
-                <p><strong>Услуга:</strong> {{ $app->service->name }}</p>
-                <p><strong>Питомец:</strong> {{ $app->pet->name }}</p>
-                <p><strong>Статус:</strong> {{ $app->status }}</p>
+           <div class="card">
+    <p><strong>Дата:</strong> {{ $app->date }} в {{ $app->time }}</p>
+    <p><strong>Врач:</strong> {{ $app->doctor->fio }}</p>
+    <p><strong>Услуга:</strong> {{ $app->service->name }}</p>
+    <p><strong>Питомец:</strong> {{ $app->pet->name }}</p>
+    
+    <!-- Красивый бейдж статуса -->
+    <p>
+        <strong>Статус:</strong> 
+        <span class="status-badge status-{{ mb_strtolower($app->status) }}">
+            {{ $app->status }}
+        </span>
+    </p>
 
-                <!-- Кнопка отмены (маленькая, по центру) -->
-                @if (in_array($app->status, ['Новая', 'Подтверждена']))
-                    <form action="{{ url('/appointments/'.$app->id.'/cancel') }}" method="POST" class="cancel-form">
-                        @csrf
-                        @method('PATCH')
-                        <button type="submit">Отменить запись</button>
-                    </form>
-                @endif
+    <!-- Кнопка отмены -->
+    @if (in_array($app->status, ['Новая', 'Подтверждена']))
+        <form action="{{ url('/appointments/'.$app->id.'/cancel') }}" method="POST" class="cancel-form">
+            @csrf
+            @method('PATCH')
+            <button type="submit">Отменить запись</button>
+        </form>
+    @endif
 
-                <!-- Форма отзыва (аккуратная карточка) -->
-                @if ($app->status == 'Завершена')
-                    <div class="review-block">
-                        <h4>Оставить отзыв</h4>
-                        
-                        @if ($app->review)
-                            <p class="review-text"><strong>Ваш отзыв ({{ $app->rating }}/5):</strong> {{ $app->review }}</p>
-                        @endif
+    <!-- Форма отзыва -->
+    @if ($app->status == 'Завершена')
+        <div class="review-block">
+            <h4>Оставить отзыв</h4>
+            
+            @if ($app->review)
+                <p class="review-text"><strong>Ваш отзыв ({{ $app->rating }}/5):</strong> {{ $app->review }}</p>
+            @endif
 
-                        <form action="{{ url('/appointments/'.$app->id.'/review') }}" method="POST" class="review-form">
-                            @csrf
-                            
-                            <label>Оценка:</label>
-                            <select name="rating" required>
-                                <option value="">Выберите оценку</option>
-                                <option value="5">5 — Отлично</option>
-                                <option value="4">4 — Хорошо</option>
-                                <option value="3">3 — Нормально</option>
-                                <option value="2">2 — Плохо</option>
-                                <option value="1">1 — Ужасно</option>
-                            </select>
+            <form action="{{ url('/appointments/'.$app->id.'/review') }}" method="POST" class="review-form">
+                @csrf
+                
+                <label>Оценка:</label>
+                <select name="rating" required>
+                    <option value="">Выберите оценку</option>
+                    <option value="5">5 — Отлично</option>
+                    <option value="4">4 — Хорошо</option>
+                    <option value="3">3 — Нормально</option>
+                    <option value="2">2 — Плохо</option>
+                    <option value="1">1 — Ужасно</option>
+                </select>
 
-                            <label>Текст отзыва:</label>
-                            <textarea name="review" rows="3" placeholder="Напишите ваш отзыв..." required></textarea>
-                            
-                            <button type="submit" class="btn">Отправить отзыв</button>
-                        </form>
-                    </div>
-                @endif
-            </div>
+                <label>Текст отзыва:</label>
+                <textarea name="review" rows="3" placeholder="Напишите ваш отзыв..." required></textarea>
+                
+                <button type="submit" class="btn">Отправить отзыв</button>
+            </form>
+        </div>
+    @endif
+</div>
         @empty
             <p>У вас пока нет записей.</p>
         @endforelse
