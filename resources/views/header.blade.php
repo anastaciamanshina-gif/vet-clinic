@@ -1,12 +1,19 @@
 <header>
     <div class="logo">
-        <a href="{{ url('/') }}">Ветклиника</a>
+        <!-- Правка 1: Логотип ведет на прайс-лист (О нас) -->
+        <a href="{{ url('/prices') }}">Ветклиника</a>
     </div>
     <nav>
         <a href="{{ url('/prices') }}">О нас</a>
         <a href="{{ url('/reviews') }}">Отзывы</a>
+        
         @if(Auth::check())
-            <a href="{{ url('/appointments') }}">Личный кабинет</a>
+            @if(Auth::user()->role === 'admin')
+                <a href="{{ url('/admin/appointments') }}">Панель администратора</a>
+            @else
+                <a href="{{ url('/appointments') }}">Личный кабинет</a>
+            @endif
+
             <form action="{{ url('/logout') }}" method="POST" class="logout-form">
                 @csrf
                 <button type="submit">Выйти</button>
