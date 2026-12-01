@@ -64,18 +64,39 @@
         {{ $app->status }}
     </span>
 </td>
-                        <td>
-                            <form action="{{ url('/doctor/appointments/'.$app->id.'/status') }}" method="POST" class="status-form">
-                                @csrf
-                                @method('PATCH')
-                                <select name="status" required>
-                                    <option value="Новая" {{ $app->status == 'Новая' ? 'selected' : '' }}>Новая</option>
-                                    <option value="Подтверждена" {{ $app->status == 'Подтверждена' ? 'selected' : '' }}>Подтверждена</option>
-                                    <option value="Завершена" {{ $app->status == 'Завершена' ? 'selected' : '' }}>Завершена</option>
-                                    <option value="Отменена" {{ $app->status == 'Отменена' ? 'selected' : '' }}>Отменена</option>
-                                </select>
-                                <button type="submit" class="btn">ОК</button>
-                            </form>
+                                                <td class="actions-cell">
+                            <!-- Если запись Новая, врач может Подтвердить или Отменить -->
+                            @if($app->status == 'Новая')
+                                <form action="{{ url('/doctor/appointments/'.$app->id.'/status') }}" method="POST" style="display:inline;">
+                                    @csrf @method('PATCH')
+                                    <input type="hidden" name="status" value="Подтверждена">
+                                    <button type="submit" class="btn btn-confirm">Подтвердить</button>
+                                </form>
+                                <form action="{{ url('/doctor/appointments/'.$app->id.'/status') }}" method="POST" style="display:inline;" onsubmit="return confirm('Отменить запись?');">
+                                    @csrf @method('PATCH')
+                                    <input type="hidden" name="status" value="Отменена">
+                                    <button type="submit" class="btn btn-cancel">Отменить</button>
+                                </form>
+                            @endif
+
+                            <!-- Если запись Подтверждена, врач может Завершить или Отменить -->
+                            @if($app->status == 'Подтверждена')
+                                <form action="{{ url('/doctor/appointments/'.$app->id.'/status') }}" method="POST" style="display:inline;">
+                                    @csrf @method('PATCH')
+                                    <input type="hidden" name="status" value="Завершена">
+                                    <button type="submit" class="btn btn-finish">Завершить</button>
+                                </form>
+                                <form action="{{ url('/doctor/appointments/'.$app->id.'/status') }}" method="POST" style="display:inline;" onsubmit="return confirm('Отменить запись?');">
+                                    @csrf @method('PATCH')
+                                    <input type="hidden" name="status" value="Отменена">
+                                    <button type="submit" class="btn btn-cancel">Отменить</button>
+                                </form>
+                            @endif
+
+                            <!-- Если запись уже завершена или отменена, кнопок нет -->
+                            @if(in_array($app->status, ['Завершена', 'Отменена']))
+                                <span style="color: #94a3b8; font-size: 14px;">Действий нет</span>
+                            @endif
                         </td>
                     </tr>
                 @empty

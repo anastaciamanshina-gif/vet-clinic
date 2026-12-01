@@ -7,9 +7,11 @@
         <a href="{{ url('/prices') }}">О нас</a>
         <a href="{{ url('/reviews') }}">Отзывы</a>
         
-        @if(Auth::check())
+               @if(Auth::check())
             @if(Auth::user()->role === 'admin')
                 <a href="{{ url('/admin/appointments') }}">Панель администратора</a>
+            @elseif(Auth::user()->role === 'doctor')
+                <a href="{{ url('/doctor/appointments') }}">Панель доктора</a>
             @else
                 <a href="{{ url('/appointments') }}">Личный кабинет</a>
             @endif

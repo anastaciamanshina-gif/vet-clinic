@@ -46,6 +46,10 @@
                     <p><strong>Питомец:</strong> {{ $app->pet->name }} ({{ $app->pet->species }})</p>
                     <p><strong>Врач:</strong> {{ $app->doctor->fio }}</p>
                     <p><strong>Услуга:</strong> {{ $app->service->name }}</p>
+                    
+                    <!-- ВЫВОД СУММЫ УСЛУГИ -->
+                    <p><strong>Стоимость услуги:</strong> <span style="color: #16a34a; font-weight: bold;">{{ number_format($app->service->price, 2, ',', ' ') }} ₽</span></p>
+                    
                     <p><strong>Дата:</strong> {{ $app->date }} в {{ $app->time }}</p>
                     <p><strong>Статус:</strong> {{ $app->status }}</p>
 
@@ -56,26 +60,33 @@
                     @endif
 
                     <div class="status-actions">
-                        <form action="{{ url('/admin/appointments/'.$app->id.'/status') }}" method="POST">
-                            @csrf
-                            @method('PATCH')
-                            <input type="hidden" name="status" value="Подтверждена">
-                            <button type="submit" class="btn btn-confirm" {{ $app->status == 'Подтверждена' ? 'disabled' : '' }}>Подтвердить</button>
-                        </form>
+                        @if(!in_array($app->status, ['Завершена', 'Отменена']))
+                            <!-- Кнопки активны, только если запись не завершена и не отменена -->
+                            
+                            <form action="{{ url('/admin/appointments/'.$app->id.'/status') }}" method="POST">
+                                @csrf
+                                @method('PATCH')
+                                <input type="hidden" name="status" value="Подтверждена">
+                                <button type="submit" class="btn btn-confirm" {{ $app->status == 'Подтверждена' ? 'disabled' : '' }}>Подтвердить</button>
+                            </form>
 
-                        <form action="{{ url('/admin/appointments/'.$app->id.'/status') }}" method="POST" onsubmit="return confirm('Отменить запись №{{ $app->id }}?');">
-                            @csrf
-                            @method('PATCH')
-                            <input type="hidden" name="status" value="Отменена">
-                            <button type="submit" class="btn btn-cancel" {{ $app->status == 'Отменена' ? 'disabled' : '' }}>Отменить</button>
-                        </form>
+                            <form action="{{ url('/admin/appointments/'.$app->id.'/status') }}" method="POST" onsubmit="return confirm('Отменить запись №{{ $app->id }}?');">
+                                @csrf
+                                @method('PATCH')
+                                <input type="hidden" name="status" value="Отменена">
+                                <button type="submit" class="btn btn-cancel">Отменить</button>
+                            </form>
 
-                        <form action="{{ url('/admin/appointments/'.$app->id.'/status') }}" method="POST">
-                            @csrf
-                            @method('PATCH')
-                            <input type="hidden" name="status" value="Завершена">
-                            <button type="submit" class="btn btn-finish" {{ $app->status == 'Завершена' ? 'disabled' : '' }}>Завершить</button>
-                        </form>
+                            <form action="{{ url('/admin/appointments/'.$app->id.'/status') }}" method="POST">
+                                @csrf
+                                @method('PATCH')
+                                <input type="hidden" name="status" value="Завершена">
+                                <button type="submit" class="btn btn-finish">Завершить</button>
+                            </form>
+                        @else
+                            <!-- Если статус финальный, просто показываем текст -->
+                            <p style="color: #64748b; font-style: italic; margin: 0;">Запись завершена, действия недоступны.</p>
+                        @endif
                     </div>
                 </div>
             @empty
@@ -163,9 +174,9 @@
                 <table class="admin-table">
                     <thead>
                         <tr>
-                            <th style="width: 60%;">ФИО и фото</th> <!-- Увеличили до 60% -->
-                            <th style="width: 20%;">Специализация</th> <!-- Уменьшили до 20% -->
-                            <th style="width: 20%;">Действия</th> <!-- Уменьшили до 20% -->
+                            <th style="width: 60%;">ФИО и фото</th>
+                            <th style="width: 20%;">Специализация</th>
+                            <th style="width: 20%;">Действия</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -200,7 +211,6 @@
                                                 @endforeach
                                             </div>
                                         </div>
-                                        </div> <!-- Закрываем form -->
                                 </td>
                                 <td>
                                     <input type="text" name="specialization" value="{{ $doctor->specialization }}" required>
