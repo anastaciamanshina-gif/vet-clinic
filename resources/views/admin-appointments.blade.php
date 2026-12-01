@@ -59,10 +59,10 @@
                         <p class="no-review"><em>Клиент пока не оставил отзыв.</em></p>
                     @endif
 
-                    <div class="status-actions">
+                                        <div class="status-actions">
                         @if(!in_array($app->status, ['Завершена', 'Отменена']))
-                            <!-- Кнопки активны, только если запись не завершена и не отменена -->
                             
+                            <!-- Кнопка "Подтвердить" доступна, если статус Новая -->
                             <form action="{{ url('/admin/appointments/'.$app->id.'/status') }}" method="POST">
                                 @csrf
                                 @method('PATCH')
@@ -70,6 +70,7 @@
                                 <button type="submit" class="btn btn-confirm" {{ $app->status == 'Подтверждена' ? 'disabled' : '' }}>Подтвердить</button>
                             </form>
 
+                            <!-- Кнопка "Отменить" доступна всегда, пока запись активна -->
                             <form action="{{ url('/admin/appointments/'.$app->id.'/status') }}" method="POST" onsubmit="return confirm('Отменить запись №{{ $app->id }}?');">
                                 @csrf
                                 @method('PATCH')
@@ -77,12 +78,16 @@
                                 <button type="submit" class="btn btn-cancel">Отменить</button>
                             </form>
 
-                            <form action="{{ url('/admin/appointments/'.$app->id.'/status') }}" method="POST">
-                                @csrf
-                                @method('PATCH')
-                                <input type="hidden" name="status" value="Завершена">
-                                <button type="submit" class="btn btn-finish">Завершить</button>
-                            </form>
+                            <!-- Кнопка "Завершить" ТОЛЬКО если врач уже подтвердил (статус Подтверждена) -->
+                            @if($app->status == 'Подтверждена')
+                                <form action="{{ url('/admin/appointments/'.$app->id.'/status') }}" method="POST">
+                                    @csrf
+                                    @method('PATCH')
+                                    <input type="hidden" name="status" value="Завершена">
+                                    <button type="submit" class="btn btn-finish">Завершить</button>
+                                </form>
+                            @endif
+
                         @else
                             <!-- Если статус финальный, просто показываем текст -->
                             <p style="color: #64748b; font-style: italic; margin: 0;">Запись завершена, действия недоступны.</p>
