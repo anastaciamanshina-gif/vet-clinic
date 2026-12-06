@@ -22,7 +22,6 @@
             </form>
         @else
             <a href="{{ url('/login') }}">Войти</a>
-            <a href="{{ url('/regist') }}">Регистрация</a>
         @endif
     </nav>
 </header>

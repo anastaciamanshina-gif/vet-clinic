@@ -43,7 +43,20 @@
                 <div class="card">
                     <p><strong>Запись № {{ $app->id }}</strong></p>
                     <p><strong>Владелец:</strong> {{ $app->user->fio }} ({{ $app->user->phone }})</p>
-                    <p><strong>Питомец:</strong> {{ $app->pet->name }} ({{ $app->pet->species }})</p>
+                    <p>
+    <strong>Питомец:</strong> {{ $app->pet->name }} ({{ $app->pet->species }})
+    @php
+        // Считаем, сколько раз этот питомец уже был в клинике (завершенные записи)
+        $visitCount = \App\Models\Appointment::where('pet_id', $app->pet_id)
+                        ->where('status', 'Завершена')
+                        ->count();
+    @endphp
+    @if($visitCount > 0)
+        <span style="background: #e0f2fe; color: #0369a1; font-size: 11px; padding: 2px 8px; border-radius: 10px; margin-left: 5px;">
+            Постоянный клиент ({{ $visitCount }} визитов)
+        </span>
+    @endif
+</p>
                     <p><strong>Врач:</strong> {{ $app->doctor->fio }}</p>
                     <p><strong>Услуга:</strong> {{ $app->service->name }}</p>
                     

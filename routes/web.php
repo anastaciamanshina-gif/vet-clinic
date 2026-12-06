@@ -53,8 +53,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/doctor/appointments', [DoctorController::class, 'index']);
     Route::patch('/doctor/appointments/{id}/status', [DoctorController::class, 'updateStatus']);
 
-        Route::get('/doctor/pets/{id}/card', [DoctorController::class, 'editPet']);
-    Route::put('/doctor/pets/{id}/card', [DoctorController::class, 'updatePet']);
+    Route::get('/doctor/appointments/{id}/pet-card', [DoctorController::class, 'editPet'])->name('doctor.pet-card');
+Route::put('/doctor/appointments/{id}/pet-card', [DoctorController::class, 'updatePet'])->name('doctor.pet-card.update');
 
         Route::patch('/appointments/{id}/cancel', [AppointmentController::class, 'cancel']);
 });

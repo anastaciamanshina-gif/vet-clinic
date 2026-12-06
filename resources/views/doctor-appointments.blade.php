@@ -55,7 +55,7 @@
                         <td>{{ $app->time }}</td>
                         <td>
                             {{ $app->pet->name }}
-                            <a href="{{ url('/doctor/pets/'.$app->pet->id.'/card') }}" class="link-small">(Карточка)</a>
+                            <a href="{{ url('/doctor/appointments/'.$app->id.'/pet-card') }}" class="link-small">(Карточка)</a>
                         </td>
                         <td>{{ $app->user->fio }}</td>
                         <td>{{ $app->service->name }}</td>

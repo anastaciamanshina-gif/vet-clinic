@@ -19,6 +19,9 @@ class Appointment extends Model
         'status',
         'review',
         'rating',
+        'anamnesis',     // Добавили
+        'diagnosis',     // Добавили
+        'prescriptions', // Добавили
     ];
 
     // Связь: Запись принадлежит владельцу

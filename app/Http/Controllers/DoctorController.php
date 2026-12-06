@@ -41,23 +41,34 @@ class DoctorController extends Controller
         // Показать карточку животного
     public function editPet($id)
     {
-        $pet = \App\Models\Pet::findOrFail($id);
-        // Проверка: врач может смотреть только своих пациентов
-        $hasAppointment = \App\Models\Appointment::where('pet_id', $id)
-                            ->where('doctor_id', Auth::user()->doctor_id)
-                            ->exists();
-        if (!$hasAppointment) {
+        $appointment = \App\Models\Appointment::with(['pet', 'user', 'doctor', 'service'])->findOrFail($id);
+        
+        // Проверка: врач может смотреть только свои записи
+        if ($appointment->doctor_id !== Auth::user()->doctor_id) {
             return redirect('/doctor/appointments')->withErrors(['error' => 'У вас нет доступа к этому пациенту.']);
         }
-        return view('doctor-pet-card', compact('pet')); // <--- Тут передается только $pet
+
+        // Получаем историю всех завершенных визитов этого питомца
+        $history = \App\Models\Appointment::with(['doctor', 'service'])
+                    ->where('pet_id', $appointment->pet_id)
+                    ->where('status', 'Завершена')
+                    ->orderBy('date', 'desc')
+                    ->get();
+
+        return view('doctor-pet-card', compact('appointment', 'history'));
     }
 
     // Сохранить карточку
     public function updatePet(Request $request, $id)
     {
-         $pet = \App\Models\Pet::findOrFail($id);
+         $appointment = \App\Models\Appointment::findOrFail($id);
         
-        $pet->update([
+        // Проверка доступа
+        if ($appointment->doctor_id !== Auth::user()->doctor_id) {
+            return redirect('/doctor/appointments')->withErrors(['error' => 'У вас нет доступа.']);
+        }
+
+        $appointment->update([
             'anamnesis' => $request->anamnesis,
             'diagnosis' => $request->diagnosis,
             'prescriptions' => $request->prescriptions,
