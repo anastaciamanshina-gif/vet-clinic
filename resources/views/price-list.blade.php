@@ -29,34 +29,12 @@
 </div>
 <!-- КОНЕЦ БАННЕРА -->
 
-        <h1 style="margin-top: 40px;">Наши услуги и цены</h1>
 
-        <table>
-            <thead>
-                <tr>
-                    <th style="width: 10%;">Иконка</th>
-                    <th>Услуга</th>
-                    <th style="width: 25%;">Цена (руб.)</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach ($services as $service)
-                    <tr>
-                        <td class="service-icon">
-                            @switch($service->name)
-                                @case('Первичный приём') 🩺 @break
-                                @case('Вакцинация')      💉 @break
-                                @case('Анализы')         🔬 @break
-                                @case('Узи')             🖥️ @break
-                                @default                 🐾
-                            @endswitch
-                        </td>
-                        <td>{{ $service->name }}</td>
-                        <td>{{ number_format($service->price, 2, ',', ' ') }} ₽</td>
-                    </tr>
-                @endforeach
-            </tbody>
-        </table>
+                <div style="text-align: center; margin: 40px 0;">
+            <h2 style="margin-bottom: 20px;">Наши услуги и цены</h2>
+            <p style="color: #64748b; margin-bottom: 25px;">Полный список процедур с ценами и фотографиями вы найдете в нашем каталоге.</p>
+            <a href="{{ url('/catalog') }}" class="btn" style="font-size: 18px; padding: 14px 40px;">Перейти в каталог услуг</a>
+        </div>
 
         <!-- <div style="margin-top: 30px;">
             <a href="{{ url('/regist') }}" class="btn">Записаться на прием</a>

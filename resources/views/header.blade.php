@@ -5,7 +5,9 @@
     </div>
     <nav>
         <a href="{{ url('/prices') }}">О нас</a>
+        <a href="{{ url('/catalog') }}">Каталог</a>
         <a href="{{ url('/reviews') }}">Отзывы</a>
+        <a href="{{ url('/contacts') }}">Контакты</a>
         
                @if(Auth::check())
             @if(Auth::user()->role === 'admin')

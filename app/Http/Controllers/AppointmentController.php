@@ -105,4 +105,18 @@ class AppointmentController extends Controller
 
         return back()->withErrors(['error' => 'Вы не можете отменить эту запись.']);
     }
+
+        public function catalog(Request $request)
+    {
+        $categories = \App\Models\Service::whereNotNull('category')->distinct()->pluck('category');
+        $query = \App\Models\Service::query();
+
+        if ($request->has('category') && $request->category != '') {
+            $query->where('category', $request->category);
+        }
+
+        $services = $query->get();
+        return view('catalog', compact('services', 'categories'));
+    }
+    
 }

@@ -58,8 +58,11 @@
                 <label>Дата:</label>
                 <input type="date" name="date" required>
 
-                <label>Время:</label>
-                <input type="time" name="time" required>
+                <label>Время (с 09:00 до 21:00):</label>
+<input type="time" name="time" min="09:00" max="21:00" required>
+<small style="color: #64748b; font-size: 13px; display: block; margin-top: -10px; margin-bottom: 15px;">
+    Приём ведётся только в часы работы клиники
+</small>
 
                 <button type="submit" class="btn btn-block">Записаться</button>
             </form>
@@ -96,5 +99,30 @@
             });
         });
     </script>
+
+        <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const timeInput = document.querySelector('input[name="time"]');
+            const form = timeInput.closest('form');
+
+            form.addEventListener('submit', function(e) {
+                const timeValue = timeInput.value;
+                if (timeValue) {
+                    const [hours, minutes] = timeValue.split(':').map(Number);
+                    const totalMinutes = hours * 60 + minutes;
+
+                    const start = 9 * 60;  // 09:00
+                    const end = 21 * 60;   // 21:00
+
+                    if (totalMinutes < start || totalMinutes > end) {
+                        e.preventDefault(); // Останавливаем отправку
+                        alert('Клиника работает с 09:00 до 21:00. Пожалуйста, выберите время в этом промежутке.');
+                        timeInput.focus();
+                    }
+                }
+            });
+        });
+    </script>
+    
 </body>
 </html>

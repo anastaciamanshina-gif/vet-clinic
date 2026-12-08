@@ -9,7 +9,32 @@
     @include('header')
 
     <div class="container">
-        <h1>Отзывы наших клиентов</h1>
+               <h1 style="text-align: left; margin-bottom: 20px;">Отзывы наших клиентов</h1>
+
+        <!-- Блок с общим рейтингом -->
+        @if($reviews->count() > 0)
+            @php
+                // Считаем средний рейтинг
+                $avgRating = $reviews->avg('rating');
+                // Количество отзывов
+                $totalReviews = $reviews->count();
+            @endphp
+            <div class="overall-rating">
+                <div class="rating-number">{{ number_format($avgRating, 1) }}</div>
+                                <div class="rating-stars">
+                    <div class="stars-row">
+                        @for ($i = 1; $i <= 5; $i++)
+                            @if ($i <= round($avgRating))
+                                <span class="star filled">★</span>
+                            @else
+                                <span class="star">★</span>
+                            @endif
+                        @endfor
+                    </div>
+                    <div class="rating-count">{{ $totalReviews }} {{ trans_choice('отзыв|отзыва|отзывов', $totalReviews) }}</div>
+                </div>
+            </div>
+        @endif
 
         @forelse ($reviews as $review)
             <div class="card review-card">
@@ -35,7 +60,7 @@
                         Питомец: <strong>{{ $review->pet->name }}</strong> ({{ $review->pet->species }})
                     </div>
 
-                    <!-- Звёзды -->
+                                        <!-- Звёзды -->
                     <div class="review-rating">
                         @for ($i = 1; $i <= 5; $i++)
                             @if ($i <= $review->rating)
@@ -44,7 +69,7 @@
                                 <span class="star">★</span>
                             @endif
                         @endfor
-                        <span class="rating-number">({{ $review->rating }}/5)</span>
+                        <span class="review-rating-number">({{ $review->rating }}/5)</span>
                     </div>
 
                     <p class="review-text">{{ $review->review }}</p>

@@ -116,12 +116,14 @@
         <div id="tab-services" class="tab-section" style="display: none;">
             <div class="card">
                 <p class="card-title"><strong>Добавить новую услугу</strong></p>
-                <form action="{{ url('/admin/services') }}" method="POST" class="inline-form">
-                    @csrf
-                    <input type="text" name="name" placeholder="Название услуги" required>
-                    <input type="number" step="0.01" name="price" placeholder="Цена (руб.)" required>
-                    <button type="submit" class="btn">Добавить</button>
-                </form>
+                <form action="{{ url('/admin/services') }}" method="POST" class="inline-form" enctype="multipart/form-data">
+    @csrf
+    <input type="text" name="name" placeholder="Название услуги" required>
+    <input type="text" name="category" placeholder="Категория (напр. Стрижка)">
+    <input type="number" step="0.01" name="price" placeholder="Цена (руб.)" required>
+    <input type="file" name="image" accept="image/*" style="flex: 1; min-width: 150px;">
+    <button type="submit" class="btn">Добавить</button>
+</form>
             </div>
 
             <div class="card table-wrapper">
@@ -137,14 +139,16 @@
                         @foreach ($services as $service)
                             <tr>
                                 <td>
-                                    <form action="{{ url('/admin/services/'.$service->id) }}" method="POST" class="table-form" style="display:block;">
-                                        @csrf
-                                        @method('PATCH')
-                                        <input type="text" name="name" value="{{ $service->name }}" required>
-                                </td>
-                                <td>
-                                        <input type="number" step="0.01" name="price" value="{{ $service->price }}" required>
-                                </td>
+                                    <form action="{{ url('/admin/services/'.$service->id) }}" method="POST" class="table-form" style="display:block;" enctype="multipart/form-data">
+    @csrf
+    @method('PATCH')
+    <input type="text" name="name" value="{{ $service->name }}" required>
+    <input type="text" name="category" value="{{ $service->category }}" placeholder="Категория" style="margin-top: 5px;">
+</td>
+<td>
+    <input type="number" step="0.01" name="price" value="{{ $service->price }}" required>
+    <input type="file" name="image" accept="image/*" style="margin-top: 5px; font-size: 12px;">
+</td>
                                 <td class="actions-cell">
                                         <button type="submit" class="btn btn-save">Сохранить</button>
                                     </form>

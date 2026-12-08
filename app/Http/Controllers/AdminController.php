@@ -52,16 +52,27 @@ class AdminController extends Controller
     //  УСЛУГИ (CRUD)
     // ============================================================
 
-    public function storeService(Request $request)
+        public function storeService(Request $request)
     {
         $request->validate([
             'name'  => 'required|string|max:255',
             'price' => 'required|numeric|min:0',
+            'category' => 'nullable|string|max:255',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
         $service = new Service();
         $service->name  = $request->name;
         $service->price = $request->price;
+        $service->category = $request->category ?? 'Разное';
+
+        if ($request->hasFile('image')) {
+            $file = $request->file('image');
+            $filename = time() . '.' . $file->getClientOriginalExtension();
+            $file->move(public_path('images/services'), $filename); // Сохраняем в папку images/services
+            $service->image = 'images/services/' . $filename;
+        }
+
         $service->save();
 
         return back()->with('success', 'Услуга добавлена!');
@@ -72,11 +83,27 @@ class AdminController extends Controller
         $request->validate([
             'name'  => 'required|string|max:255',
             'price' => 'required|numeric|min:0',
+            'category' => 'nullable|string|max:255',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
         $service = Service::findOrFail($id);
         $service->name  = $request->name;
         $service->price = $request->price;
+        $service->category = $request->category ?? 'Разное';
+
+        if ($request->hasFile('image')) {
+            // Удаляем старую картинку, если она была
+            if ($service->image && file_exists(public_path($service->image))) {
+                unlink(public_path($service->image));
+            }
+            
+            $file = $request->file('image');
+            $filename = time() . '.' . $file->getClientOriginalExtension();
+            $file->move(public_path('images/services'), $filename);
+            $service->image = 'images/services/' . $filename;
+        }
+
         $service->save();
 
         return back()->with('success', 'Услуга обновлена!');

@@ -80,3 +80,9 @@ Route::middleware('admin')->group(function () {
     Route::patch('/admin/doctors/{id}', [AdminController::class, 'updateDoctor']);
     Route::delete('/admin/doctors/{id}', [AdminController::class, 'destroyDoctor']);
 });
+
+Route::get('/contacts', function () {
+    return view('contacts');
+})->name('contacts');
+
+Route::get('/catalog', [AppointmentController::class, 'catalog'])->name('catalog');
