@@ -30,9 +30,10 @@
 <!-- КОНЕЦ БАННЕРА -->
 
 
-                <div style="text-align: center; margin: 40px 0;">
-            <h2 style="margin-bottom: 20px;">Наши услуги и цены</h2>
-            <p style="color: #64748b; margin-bottom: 25px;">Полный список процедур с ценами и фотографиями вы найдете в нашем каталоге.</p>
+            <!-- Блок с призывом в каталог -->
+        <div class="card" style="padding: 40px; margin-bottom: 40px; border-left: none; text-align: left;">
+            <h2 style="margin-bottom: 15px;">Наши услуги и цены</h2>
+            <p style="color: #64748b; margin-bottom: 25px; font-size: 16px;">Полный список процедур с ценами и фотографиями вы найдете в нашем каталоге.</p>
             <a href="{{ url('/catalog') }}" class="btn" style="font-size: 18px; padding: 14px 40px;">Перейти в каталог услуг</a>
         </div>
 
