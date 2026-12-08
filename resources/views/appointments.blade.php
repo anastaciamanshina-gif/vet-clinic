@@ -21,7 +21,21 @@
         
         <div class="action-buttons">
             <a href="{{ url('/appointments/create') }}" class="btn">+ Записаться на прием</a>
-            <a href="{{ url('/prices') }}" class="btn">Посмотреть прайс-лист</a>
+            <a href="{{ url('/catalog') }}" class="btn">Посмотреть каталог услуг</a>
+        </div>
+
+                <div class="filter-bar" style="margin-top: 30px; margin-bottom: 20px;">
+            <form action="{{ url('/appointments') }}" method="GET" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <label style="font-weight: bold; margin: 0;">Фильтр по статусу:</label>
+                <select name="status" onchange="this.form.submit()" style="padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px;">
+                    <option value="">Все записи</option>
+                    <option value="Новая" {{ request('status') == 'Новая' ? 'selected' : '' }}>Новые</option>
+                    <option value="Подтверждена" {{ request('status') == 'Подтверждена' ? 'selected' : '' }}>Подтвержденные</option>
+                    <option value="Завершена" {{ request('status') == 'Завершена' ? 'selected' : '' }}>Завершенные</option>
+                    <option value="Отменена" {{ request('status') == 'Отменена' ? 'selected' : '' }}>Отмененные</option>
+                </select>
+                <a href="{{ url('/appointments') }}" class="link-reset" style="color: #007bff; text-decoration: none; font-size: 14px;">Сбросить</a>
+            </form>
         </div>
 
         <h2>Ваши записи</h2>

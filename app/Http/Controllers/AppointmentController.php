@@ -9,14 +9,18 @@ use Illuminate\Support\Facades\Auth;
 class AppointmentController extends Controller
 {
     // Показать список записей текущего пользователя (Личный кабинет)
-    public function index()
+        public function index(Request $request)
     {
-        // Проверяем, что это владелец (а не врач или админ)
-        if (Auth::user()->role !== 'owner') {
-            return redirect('/login')->withErrors(['login' => 'Доступ только для владельцев.']);
+        $query = Appointment::with(['pet', 'doctor', 'service'])
+                    ->where('user_id', Auth::id())
+                    ->orderBy('date', 'desc');
+
+        // Фильтр по статусу
+        if ($request->has('status') && $request->status != '') {
+            $query->where('status', $request->status);
         }
 
-        $appointments = Auth::user()->appointments()->orderBy('date', 'desc')->get();
+        $appointments = $query->get();
         return view('appointments', compact('appointments'));
     }
 
