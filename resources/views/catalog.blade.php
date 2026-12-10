@@ -24,20 +24,21 @@
         <!-- Сетка услуг -->
         <div class="catalog-grid">
             @forelse($services as $service)
-                <div class="catalog-card">
+                <!-- Вся карточка теперь является ссылкой на страницу услуги -->
+                <a href="{{ url('/catalog/'.$service->id) }}" class="catalog-card" style="text-decoration: none; color: inherit; display: flex; flex-direction: column;">
                     <div class="catalog-image">
-    @if($service->image && file_exists(public_path($service->image)))
-        <img src="{{ asset($service->image) }}" alt="{{ $service->name }}">
-    @else
-        <span>★</span>
-    @endif
-</div>
+                        @if($service->image && file_exists(public_path($service->image)))
+                            <img src="{{ asset($service->image) }}" alt="{{ $service->name }}">
+                        @else
+                            <span>★</span>
+                        @endif
+                    </div>
                     <div class="catalog-info">
                         <h3>{{ $service->name }}</h3>
                         <p class="catalog-price">{{ number_format($service->price, 0, '', ' ') }} ₽</p>
                         <p class="catalog-category">{{ $service->category }}</p>
                     </div>
-                </div>
+                </a>
             @empty
                 <p>В этой категории пока нет услуг.</p>
             @endforelse

@@ -121,6 +121,7 @@
     <input type="text" name="name" placeholder="Название услуги" required>
     <input type="text" name="category" placeholder="Категория (напр. Стрижка)">
     <input type="number" step="0.01" name="price" placeholder="Цена (руб.)" required>
+    <textarea name="description" placeholder="Краткое описание услуги" style="flex: 1; min-width: 200px; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; height: 40px;"></textarea>
     <input type="file" name="image" accept="image/*" style="flex: 1; min-width: 150px;">
     <button type="submit" class="btn">Добавить</button>
 </form>
@@ -144,6 +145,7 @@
     @method('PATCH')
     <input type="text" name="name" value="{{ $service->name }}" required>
     <input type="text" name="category" value="{{ $service->category }}" placeholder="Категория" style="margin-top: 5px;">
+    <textarea name="description" placeholder="Краткое описание" style="margin-top: 5px; font-size: 12px; width: 100%; padding: 5px; border: 1px solid #cbd5e1; border-radius: 6px; resize: vertical;">{{ $service->description }}</textarea>
 </td>
 <td>
     <input type="number" step="0.01" name="price" value="{{ $service->price }}" required>

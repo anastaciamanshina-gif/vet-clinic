@@ -86,3 +86,4 @@ Route::get('/contacts', function () {
 })->name('contacts');
 
 Route::get('/catalog', [AppointmentController::class, 'catalog'])->name('catalog');
+Route::get('/catalog/{id}', [AppointmentController::class, 'showService'])->name('catalog.show');

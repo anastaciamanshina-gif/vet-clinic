@@ -58,6 +58,7 @@ class AdminController extends Controller
             'name'  => 'required|string|max:255',
             'price' => 'required|numeric|min:0',
             'category' => 'nullable|string|max:255',
+            'description' => 'nullable|string', 
             'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
@@ -65,6 +66,8 @@ class AdminController extends Controller
         $service->name  = $request->name;
         $service->price = $request->price;
         $service->category = $request->category ?? 'Разное';
+        $service->description = $request->description; 
+
 
         if ($request->hasFile('image')) {
             $file = $request->file('image');
@@ -84,6 +87,7 @@ class AdminController extends Controller
             'name'  => 'required|string|max:255',
             'price' => 'required|numeric|min:0',
             'category' => 'nullable|string|max:255',
+            'description' => 'nullable|string',
             'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
@@ -91,6 +95,7 @@ class AdminController extends Controller
         $service->name  = $request->name;
         $service->price = $request->price;
         $service->category = $request->category ?? 'Разное';
+        $service->description = $request->description;
 
         if ($request->hasFile('image')) {
             // Удаляем старую картинку, если она была

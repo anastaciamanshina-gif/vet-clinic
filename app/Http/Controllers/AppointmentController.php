@@ -122,5 +122,11 @@ class AppointmentController extends Controller
         $services = $query->get();
         return view('catalog', compact('services', 'categories'));
     }
+
+        public function showService($id)
+    {
+        $service = \App\Models\Service::findOrFail($id);
+        return view('service-detail', compact('service'));
+    }
     
 }

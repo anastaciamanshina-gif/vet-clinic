@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Service extends Model
 {
-    protected $fillable = ['name', 'price', 'category', 'image' ];
+    protected $fillable = ['name', 'price', 'category', 'image', 'description' ];
 
     public function doctors()
 {

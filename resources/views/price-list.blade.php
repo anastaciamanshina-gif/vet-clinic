@@ -17,8 +17,9 @@
     <div class="hero-text">
         <h1>Забота о ваших питомцах</h1>
         <p>Современная ветеринарная клиника с опытными специалистами</p>
-        <a href="{{ url('/regist') }}" class="btn">Записаться на прием</a>
-    </div>
+<a href="{{ Auth::check() ? url('/appointments/create') : url('/login') }}" class="btn">
+    Записаться на прием
+</a></div>
 
     <!-- Правая часть: три картинки -->
     <div class="hero-images">
